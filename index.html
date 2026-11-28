@@ -4,139 +4,612 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ayush Rajesh Jhaveri</title>
-  <meta name="description" content="Ayush Rajesh Jhaveri - MSCS student at NYU Courant focused on NLP research, thesis with Prof. Eunsol Choi, experience at BCG and Amazon.">
-  <meta name="color-scheme" content="dark light">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="description" content="Ayush Rajesh Jhaveri — Senior Data Scientist at Capital One AI Foundations and NYU Courant graduate. Research on LLM reasoning, hypothesis exploration, reinforcement learning, and scaling laws." />
+  <meta name="color-scheme" content="dark light" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
-    :root{
-      --max:980px; --gap:20px;
-      --bg:#0b0e11; --panel:#111418; --panel-2:#0f1216; --text:#e5e7eb; --muted:#9aa4af; --border:#26303a;
-      --chip:#1b2530; --chip-border:#2b3641; --shadow:0 8px 24px rgba(0,0,0,.45); --shadow-sm:0 1px 2px rgba(0,0,0,.35);
-      --link:#9ecbff; --link-hover:#c7e2ff;
+    :root {
+      --max: 980px;
+      --bg: #0b0e11;
+      --panel: #111418;
+      --panel-2: rgba(15, 18, 22, .9);
+      --text: #e5e7eb;
+      --muted: #9aa4af;
+      --border: #26303a;
+      --chip: #1b2530;
+      --chip-border: #2b3641;
+      --shadow: 0 8px 24px rgba(0, 0, 0, .45);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35);
+      --link: #9ecbff;
+      --link-hover: #c7e2ff;
+      --hover-bg: rgba(255, 255, 255, .06);
     }
-    @media (prefers-color-scheme: light){
-      :root{ --bg:#fff; --panel:#fff; --panel-2:rgba(255,255,255,.75); --text:#111; --muted:#666; --border:#eee;
-             --chip:#fff; --chip-border:#e6e6e6; --shadow:0 8px 24px rgba(0,0,0,.08); --shadow-sm:0 1px 2px rgba(0,0,0,.05);
-             --link:#0a7cff; --link-hover:#1a88ff; }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #fff;
+        --panel: #fff;
+        --panel-2: rgba(255, 255, 255, .9);
+        --text: #111;
+        --muted: #666;
+        --border: #e8e8e8;
+        --chip: #fff;
+        --chip-border: #e6e6e6;
+        --shadow: 0 8px 24px rgba(0, 0, 0, .06);
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05);
+        --link: #0969da;
+        --link-hover: #0754af;
+        --hover-bg: rgba(0, 0, 0, .04);
+      }
     }
-    html,body{ margin:0; padding:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--text); background:var(--bg); }
-    a{ color:var(--link); text-decoration:underline; text-underline-offset:2px; }
-    a:hover{ color:var(--link-hover); }
-    .wrap{ max-width:var(--max); margin:0 auto; padding:24px; }
-    header{ position:sticky; top:0; backdrop-filter:blur(8px); background:var(--panel-2); border-bottom:1px solid var(--border); }
-    .nav{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 24px; max-width:var(--max); margin:0 auto; }
-    .nav a{ text-decoration:none; color:var(--text); padding:6px 10px; border-radius:10px; }
-    .nav a:hover{ background:rgba(255,255,255,.06); }
-    h1{ font-size:28px; margin:0 0 24px; }
-    h2{ font-size:18px; margin:18px 0 10px; }
-    .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
-    .chip{ display:inline-flex; align-items:center; gap:8px; padding:8px 12px; background:var(--chip); border:1px solid var(--chip-border); border-radius:999px; box-shadow:var(--shadow-sm); text-decoration:none; color:var(--text); }
-    .chip:hover{ box-shadow:0 2px 10px rgba(0,0,0,.35); }
-    section{ padding:8px 0 24px; }
-    .card{ background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:14px 20px; box-shadow:var(--shadow); }
-    .grid{ display:grid; gap:12px; }
-    .row{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .muted{ color:var(--muted); font-size:14px; }
-    ul{ margin:8px 0 0 16px; padding:0; }
-    ul li{ margin:4px 0; }
-    footer{ border-top:1px solid var(--border); padding:18px 0; color:var(--muted); font-size:14px; }
-    .hero{ display:grid; grid-template-columns:1.2fr .6fr; gap:var(--gap); align-items:center; }
-    .photo{ width:100%; max-width:160px; justify-self:end; border-radius:18px; box-shadow:var(--shadow); border:1px solid var(--border); background:#0a0d11; }
-    @media (max-width:800px){ .hero{ grid-template-columns:1fr; } .photo{ justify-self:start; max-width:140px; } }
-    .company{ font-weight:600; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--text);
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .nav a:hover {
+      background: var(--hover-bg);
+    }
+
+    .nav .brand {
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.25;
+      margin: 0 0 10px;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin: 12px 0 14px;
+    }
+
+    h3 {
+      font-size: 16px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    section {
+      padding: 8px 0 28px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 12px;
+      background: var(--chip);
+      border: 1px solid var(--chip-border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .chip:hover {
+      background: var(--hover-bg);
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 16px;
+      flex-wrap: wrap;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .role {
+      margin: 4px 0 8px;
+    }
+
+    .venue {
+      color: var(--link);
+      font-weight: 600;
+    }
+
+    .paper-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 160px;
+      gap: 36px;
+      align-items: start;
+      padding-top: 24px;
+    }
+
+    .photo {
+      display: block;
+      width: 100%;
+      max-width: 160px;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 800px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .photo {
+        max-width: 140px;
+      }
+
+      html {
+        scroll-padding-top: 150px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .wrap {
+        padding: 20px 16px;
+      }
+
+      .nav {
+        padding: 10px 16px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 27px;
+      }
+    }
   </style>
 </head>
+
 <body>
   <header>
-    <nav class="nav">
-      <a href="#top" style="font-weight:600; text-decoration:none;">Ayush Rajesh Jhaveri</a>
-      <div>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top">Ayush Rajesh Jhaveri</a>
+      <div class="nav-links">
         <a href="#about">About</a>
-        <a href="#projects">Research Projects</a>
-        <a href="#education">Education</a>
+        <a href="#publications">Publications</a>
         <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
       </div>
     </nav>
   </header>
 
   <main id="top" class="wrap">
-    <section id="about" class="hero" style="padding-top:16px;">
+    <section id="about" class="hero">
       <div>
         <h1>Ayush Rajesh Jhaveri</h1>
+        <p class="subtitle">Senior Data Scientist · Capital One AI Foundations</p>
+
         <div class="chips">
-          <a class="chip" href="mailto:aj4332@nyu.edu">aj4332@nyu.edu</a>
+          <a class="chip" href="mailto:aj4332@nyu.edu">Email</a>
           <a class="chip" href="https://www.linkedin.com/in/ayushjhaveri/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="chip" href="https://github.com/ayushjhaveri" target="_blank" rel="noopener">GitHub</a>
           <a class="chip" href="https://scholar.google.com/citations?user=l1LOVTMAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
         </div>
-        <p style="max-width:62ch; line-height:1.6; color:var(--text);">I am a second-year master’s student in Computer Science at NYU Courant Institute of Mathematical Sciences. My research interests lie in Natural Language Processing, and I will soon begin my thesis under the guidance of <a href="https://eunsol.github.io/" target="_blank" rel="noopener">Prof. Eunsol Choi</a>. Recently, I interned as an AI Engineer at <strong>BCG</strong>, and I previously worked as an SDE II at <strong>Amazon</strong>.</p>
+
+        <p>
+          I am a Senior Data Scientist at <strong>Capital One AI Foundations</strong>,
+          working on post-training, information retrieval, LLM agents, and evaluation.
+          I am fortunate to be advised by
+          <a href="https://eunsol.github.io/" target="_blank" rel="noopener">Prof. Eunsol Choi</a>.
+          My research interests include LLM reasoning, hypothesis exploration,
+          reinforcement learning, and agents.
+        </p>
+
+        <p>
+          I completed my M.S. in Computer Science at <strong>NYU Courant</strong>,
+          where my thesis was advised by Prof. Eunsol Choi.
+          I also collaborated with Prof. Kyunghyun Cho’s group on neural scaling laws.
+          Both projects resulted in papers accepted to <strong>NeurIPS 2026</strong>.
+        </p>
+
+        <p>
+          Previously, I interned as an AI Engineer at <strong>BCG</strong>
+          and worked as a Software Development Engineer II at <strong>Amazon</strong>.
+        </p>
       </div>
-      <img class="photo" src="Profile.png" alt="Ayush Jhaveri headshot" />
+
+      <img class="photo" src="Profile.png" alt="Ayush Rajesh Jhaveri" />
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Failing to Falsify: Evaluating and Mitigating Confirmation Bias in Language Models</h3>
+          <p class="muted">
+            <strong>Ayush Rajesh Jhaveri</strong>, Anthony GX-Chen,
+            Ilia Sucholutsky, and Eunsol Choi
+          </p>
+          <p class="venue">NeurIPS 2026</p>
+
+          <ul>
+            <li>
+              Developed a framework to quantify confirmation bias across 11 LLMs,
+              linking confirmatory testing to lower task success.
+            </li>
+            <li>
+              Adapted cognitive-psychology interventions to encourage falsification,
+              improving average rule-discovery success from 42% to 56%.
+            </li>
+            <li>
+              Distilled falsification-oriented behavior into LLMs, demonstrating
+              transfer to causal rule discovery and mathematical self-correction.
+            </li>
+          </ul>
+
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2604.02485" target="_blank" rel="noopener">Paper</a>
+            <a href="https://github.com/ayushjhaveri/llm-confirmation-bias" target="_blank" rel="noopener">Code &amp; data</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Neural Neural Scaling Laws</h3>
+          <p class="muted">
+            Michael Y. Hu, Jane Pan, <strong>Ayush Rajesh Jhaveri</strong>,
+            Nicholas Lourie, and Kyunghyun Cho
+          </p>
+          <p class="venue">NeurIPS 2026</p>
+
+          <p>
+            We study how pretraining signals predict downstream LLM performance,
+            showing that aggregate perplexity obscures useful token-level information.
+            NeuNeu, a neural scaling-law predictor, achieves 38% lower mean absolute
+            error across 66 downstream tasks than logistic scaling laws.
+          </p>
+
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2601.19831" target="_blank" rel="noopener">Paper</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Interpreting and Mitigating Unwanted Uncertainty in LLMs</h3>
+          <p class="muted">
+            <strong>Ayush Rajesh Jhaveri<sup>*</sup></strong>,
+            Tiasa Singha Roy<sup>*</sup>, and
+            Ilias Triantafyllopoulos<sup>*</sup>
+            <br />
+            <sup>*</sup>Equal contribution
+          </p>
+          <p class="venue">Preprint · 2025</p>
+
+          <p>
+            Identified and masked attention heads driving unwanted answer changes,
+            improving answer retention by 15 percentage points in controlled
+            retrieval experiments.
+          </p>
+
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2510.22866" target="_blank" rel="noopener">Paper</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Can LLMs Understand Math? — Exploring the Pitfalls in Mathematical Reasoning</h3>
+          <p class="muted">
+            Tiasa Singha Roy, Aditeya Baral,
+            <strong>Ayush Rajesh Jhaveri</strong>, and Yusuf Baig
+          </p>
+          <p class="venue">Preprint · 2025</p>
+
+          <p>
+            Proposed MAPLE, an evaluation metric combining error severity,
+            redundancy, and validity to assess mathematical reasoning
+            beyond final-answer accuracy.
+          </p>
+
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2505.15623" target="_blank" rel="noopener">Paper</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Deep learning-based mosquito species detection using wingbeat frequencies</h3>
+          <p class="muted">
+            <strong>Ayush Jhaveri</strong>, K. S. Sangwan, Vinod Maan, and Dhiraj
+          </p>
+          <p class="venue">Intelligent Data Engineering and Analytics · Springer, 2022</p>
+
+          <p>
+            Fine-tuned MobileNet for on-device mosquito species identification
+            from wingbeat audio, achieving 96.7% accuracy.
+          </p>
+
+          <div class="paper-links">
+            <a href="https://doi.org/10.1007/978-981-16-6624-7_8" target="_blank" rel="noopener">Paper</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h2>Industry Experience</h2>
+
+      <div class="grid">
+        <article class="card">
+          <div class="row">
+            <h3>Capital One</h3>
+            <span class="muted">Jun 2026 – Present</span>
+          </div>
+          <p class="role muted">Senior Data Scientist · New York</p>
+          <p>
+            Post-training Research and Intelligent Servicing Models team,
+            AI Foundations
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="row">
+            <h3>Boston Consulting Group</h3>
+            <span class="muted">Jun 2025 – Aug 2025</span>
+          </div>
+          <p class="role muted">AI Engineer Intern · New York</p>
+
+          <ul>
+            <li>
+              Built a RAG-based recommendation system for a major telecom client,
+              integrating 100K+ records with seller strategy using vector search
+              and Azure.
+            </li>
+            <li>
+              Won First Prize at the BCG X Generative AI Challenge among
+              500+ participants across the Americas.
+            </li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="row">
+            <h3>Amazon</h3>
+            <span class="muted">Jul 2021 – May 2024</span>
+          </div>
+          <p class="role muted">
+            Software Development Engineer II, previously SDE I · Bangalore
+          </p>
+
+          <ul>
+            <li>
+              Designed and developed a .NET-based vision product-identification
+              app for Amazon physical stores.
+            </li>
+            <li>
+              Built an AWS-powered device-provisioning portal that reduced
+              manual setup time by 40%.
+            </li>
+            <li>
+              Developed Vue.js-based payment systems.
+            </li>
+          </ul>
+        </article>
+      </div>
     </section>
 
     <section id="projects">
-      <h2>Research Projects</h2>
+      <h2>Selected Projects</h2>
+
       <div class="grid">
-        <div class="card">
-          <div class="row"><strong>Is Perplexity All You Need?</strong><div class="muted">Feb 2025 – Present</div></div>
-          <p>Studying whether pretraining perplexity can predict downstream performance in LLMs.</p>
-        </div>
-        <div class="card">
-          <div class="row"><strong>Mitigating Unwanted Uncertainty in LLMs</strong><div class="muted">Feb 2025 – Present</div></div>
-          <p>Identifying attention patterns under induced uncertainty and calibrating them in LLMs to reduce sycophancy.</p>
-        </div>
-        <div class="card">
-          <div class="row"><strong>LLM Evaluation in Mathematical Reasoning (MAPLE)</strong><div class="muted">Aug 2024 – Dec 2024</div></div>
-          <p>Proposed a novel LLM evaluation framework (MAPLE score) to quantify math reasoning errors. <a href="https://arxiv.org/abs/2505.15623" target="_blank" rel="noopener">arXiv link</a></p>
-        </div>
-        <div class="card">
-          <div class="row"><strong>Mosquito Species Detection</strong><div class="muted">2022</div></div>
-          <p>Ayush Jhaveri, K. S. Sangwan, Vinod Maan, Dhiraj. <em>Deep learning-based mosquito species detection using wingbeat frequencies</em>. <span class="muted">Intelligent Data Engineering and Analytics, Springer Nature, pp. 71–80.</span> <a href="https://doi.org/10.1007/978-981-16-6624-7_8" target="_blank" rel="noopener">Publisher link</a></p>
-        </div>
+        <article class="card">
+          <div class="row">
+            <h3>Self-Supervised Learning of Low-Resolution Images</h3>
+            <span class="muted">Nov 2025 – Dec 2025</span>
+          </div>
+
+          <p>
+            Evaluated seven self-supervised learning methods across ViTs
+            and ResNets under low-resolution settings. Won Yann LeCun’s
+            Deep Learning course competition with the best downstream
+            performance across all three benchmarks.
+          </p>
+
+          <div class="paper-links">
+            <a href="https://github.com/SAC-attac/ImageSSL" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
       </div>
     </section>
 
     <section id="education">
       <h2>Education</h2>
-      <div class="grid">
-        <div class="card">
-          <div class="row"><div><strong>New York University, Courant Institute of Mathematical Sciences</strong><div class="muted">M.S. Computer Science (AI Concentration)</div></div><div class="muted">Sep 2024 – May 2026</div></div>
-          <ul>
-            <li>Courses: NLP, Emerging topics in NLP, Deep Decision Making & Reinforcement Learning</li>
-          </ul>
-        </div>
-        <div class="card">
-          <div class="row"><div><strong>BITS Pilani</strong><div class="muted">B.E. Computer Science; Minor in Data Science</div></div><div class="muted">Aug 2017 – Jun 2021</div></div>
-        </div>
-      </div>
-    </section>
 
-    <section id="experience">
-      <h2>Experience</h2>
       <div class="grid">
-        <div class="card">
-          <div class="row"><div><span class="company">Boston Consulting Group</span> — Summer AI Engineer, New York</div><div class="muted">Jun 2025 – Aug 2025</div></div>
+        <article class="card">
+          <div class="row">
+            <h3>New York University — Courant Institute</h3>
+            <span class="muted">Sep 2024 – May 2026</span>
+          </div>
+
+          <p class="muted">
+            M.S. Computer Science, AI Concentration · GPA: 4.00/4.00
+          </p>
+
           <ul>
-            <li>Designed and built an agentic AI-powered price recommendation system using LLMs for a major telecom client.</li>
+            <li>
+              <strong>Honors:</strong> 2026 Joann and Stanley Benson
+              Master’s Fellowship for outstanding research and academic achievement.
+            </li>
+            <li>
+              <strong>Thesis:</strong> Failing to Falsify: Evaluating and
+              Mitigating Confirmation Bias in Language Models,
+              advised by Prof. Eunsol Choi.
+            </li>
+            <li>
+              <strong>Selected coursework:</strong> Emerging Topics in NLP,
+              Natural Language Processing, Deep Decision Making &amp;
+              Reinforcement Learning, Deep Learning, Machine Learning,
+              and Computer Vision for Science and Engineering.
+            </li>
           </ul>
-        </div>
-        <div class="card">
-          <div class="row"><div><span class="company">Amazon</span> — Software Development Engineer II (Previously SDE I), Bangalore</div><div class="muted">Jul 2021 – May 2024</div></div>
-          <ul>
-            <li>Led the design and development of a .NET-based vision product identification app for Amazon physical stores.</li>
-            <li>Built AWS-powered device provisioning automations.</li>
-            <li>Developed Vue.js-based payment systems.</li>
-          </ul>
-        </div>
+        </article>
+
+        <article class="card">
+          <div class="row">
+            <h3>BITS Pilani</h3>
+            <span class="muted">Aug 2017 – Jun 2021</span>
+          </div>
+          <p class="muted">
+            B.E. Computer Science · Minor in Data Science · GPA: 8.84/10
+          </p>
+        </article>
       </div>
     </section>
 
     <footer>
-      <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div class="footer-inner">
         <div>© <span id="year"></span> Ayush Rajesh Jhaveri</div>
-        <div style="display:flex;gap:12px;">
+
+        <div class="footer-links">
           <a href="https://www.linkedin.com/in/ayushjhaveri/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/ayushjhaveri" target="_blank" rel="noopener">GitHub</a>
           <a href="https://scholar.google.com/citations?user=l1LOVTMAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
@@ -145,6 +618,8 @@
     </footer>
   </main>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
